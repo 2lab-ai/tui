@@ -802,6 +802,9 @@ ul.plain li {
   pointer-events: none;
 }
 
+.md { overflow-wrap: anywhere; }
+.md :is(h2,h3) { scroll-margin-top: 72px; }
+.md table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; overflow-wrap: normal; }
 .md h1 { font-size: 30px; letter-spacing: -0.02em; margin: 6px 0 14px; }
 .md h2 { margin-top: 34px; }
 .md h3 { margin-top: 24px; font-size: 15px; }
@@ -812,3 +815,20 @@ ul.plain li {
 .md pre { background: var(--s-code); border: 1px solid var(--s-line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; }
 .md pre code { background: none; padding: 0; }
 .md a { color: var(--s-accent); }
+
+/* Until the demo runtime is available, the HTML is a complete, navigable reference. */
+.static .preview,
+.static .term-thumb,
+.static button {
+  display: none;
+}
+@media (max-width: 900px) {
+  .static .side {
+    position: static;
+    grid-row: 2;
+    transform: none;
+    width: 100%;
+    height: auto;
+    box-shadow: none;
+  }
+}
