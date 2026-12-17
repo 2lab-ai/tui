@@ -242,6 +242,8 @@ h3 {
   margin-top: 14px;
 }
 .chip {
+  box-sizing: border-box;
+  max-width: 100%;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -254,6 +256,7 @@ h3 {
   color: var(--s-text-2);
 }
 .chip code {
+  overflow-wrap: anywhere;
   font-size: 12px;
   color: var(--s-text);
 }

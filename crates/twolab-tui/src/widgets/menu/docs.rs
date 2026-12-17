@@ -48,11 +48,11 @@ let menu = Menu::new([
 let label = if menu.has_badge() { "menu ◉" } else { "menu" };"#;
 
 const ACCOUNTS: [(&str, &str, Status, &str); 5] = [
-    ("zhuge@2lab.ai", "active", Status::Done, "41%"),
-    ("ai3@iq.io", "ready", Status::Done, "63%"),
-    ("simayi@2lab.ai", "ready", Status::Done, "12%"),
-    ("dev1@2lab.ai", "cooldown", Status::Waiting, "88%"),
-    ("ai2@iq.io", "7d spent", Status::Failed, "99%"),
+    ("a@example.org", "active", Status::Done, "41%"),
+    ("c3@x.invalid", "ready", Status::Done, "63%"),
+    ("ab@example.org", "ready", Status::Done, "12%"),
+    ("d1@x.invalid", "cooldown", Status::Waiting, "88%"),
+    ("c2@x.invalid", "7d spent", Status::Failed, "99%"),
 ];
 
 fn table(area: Rect, buf: &mut Buffer, theme: &Theme) {
@@ -93,11 +93,11 @@ fn account_menu(theme: Theme) -> Menu<'static> {
         MenuItem::separator(),
         MenuItem::new("delete").key("r").destructive(true),
     ])
-    .title("ai3@iq.io")
+    .title("c3@x.invalid")
     .theme(theme)
 }
 
-/// Right-clicked `ai3@iq.io`: ↑/↓, Enter, Esc; Enter reopens a closed menu.
+/// Right-clicked `c3@x.invalid`: ↑/↓, Enter, Esc; Enter reopens a closed menu.
 struct Actions {
     state: MenuState,
     open: bool,
@@ -145,7 +145,7 @@ impl Demo for Actions {
             MenuAction::Ignored => false,
             MenuAction::Run(i) => {
                 self.open = false;
-                self.said = Some(format!("ran {} on ai3@iq.io", menu.items()[i].label));
+                self.said = Some(format!("ran {} on c3@x.invalid", menu.items()[i].label));
                 true
             }
             MenuAction::Close => {
@@ -208,7 +208,7 @@ fn destructive(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
         MenuItem::new("revoke refresh token").destructive(true),
         MenuItem::new("delete account").key("r").destructive(true),
     ])
-    .title("zhuge@2lab.ai")
+    .title("a@example.org")
     .anchor(area.x + 2, area.y)
     .theme(*t);
     let mut state = MenuState {
@@ -216,7 +216,7 @@ fn destructive(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
         ..MenuState::default()
     };
     Paragraph::new(Line::from(Span::styled(
-        " zhuge@2lab.ai  active  7d 41%",
+        " a@example.org  active  7d 41%",
         t.secondary(),
     )))
     .render(area, buf);
@@ -225,7 +225,7 @@ fn destructive(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
         buf,
         Line::from(vec![
             Span::styled(" Enter ", t.status(Status::Failed)),
-            Span::styled("deletes zhuge@2lab.ai · ", t.dim()),
+            Span::styled("deletes a@example.org · ", t.dim()),
             Span::styled("Esc ", t.accent()),
             Span::styled("keeps it", t.dim()),
         ]),
@@ -465,7 +465,7 @@ pub(crate) const DOC: ComponentDoc = ComponentDoc {
         DemoDoc {
             id: "actions",
             title: "Account actions",
-            description: "Right-clicked ai3@iq.io: ↑/↓ skip the disabled item and the separator, Enter runs, Esc closes.",
+            description: "Right-clicked c3@x.invalid: ↑/↓ skip the disabled item and the separator, Enter runs, Esc closes.",
             cols: 56,
             rows: 12,
             animated: false,

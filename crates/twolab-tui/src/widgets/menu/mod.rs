@@ -292,7 +292,7 @@ impl<'a> Menu<'a> {
         }
     }
 
-    /// On the top border: what the menu acts on (`ai3@iq.io`).
+    /// On the top border: what the menu acts on (`user-0003`).
     pub fn title(mut self, title: impl Into<Cow<'a, str>>) -> Menu<'a> {
         self.title = Some(title.into());
         self
@@ -568,7 +568,7 @@ mod tests {
             MenuItem::separator(),
             MenuItem::new("delete").key("r").destructive(true),
         ])
-        .title("ai3@iq.io")
+        .title("user-0003")
         .theme(Theme::ansi())
     }
 
@@ -585,7 +585,7 @@ mod tests {
         let mut state = MenuState::new(&menu);
         let buf = render(&menu, &mut state, 40, 14);
         let lines = snapshot::lines(&buf);
-        assert_eq!(lines[3], "    ┌ ai3@iq.io ────┐");
+        assert_eq!(lines[3], "    ┌ user-0003 ────┐");
         assert_eq!(lines[4], "    │ switch now  s │");
         assert_eq!(lines[6], "    │ resume        │");
         assert_eq!(lines[7], "    │ set limit   L │");

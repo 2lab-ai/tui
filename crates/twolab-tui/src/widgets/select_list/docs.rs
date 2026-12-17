@@ -107,7 +107,7 @@ fn models() -> Box<dyn Demo> {
     Box::new(ListDemo {
         list: SelectList::new(model_items())
             .title("Select model")
-            .subtitle("Used for new requests from zhuge@2lab.ai")
+            .subtitle("Used for new requests from a@example.org")
             .search(Search::OnDemand),
         status: None,
     })

@@ -44,7 +44,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q4M",
         "claude-opus-5-5",
-        "zhuge@2lab.ai",
+        "a@example.org",
         200,
         "1.8s",
         "12.4k 2.1k",
@@ -52,7 +52,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q5A",
         "claude-sonnet-5",
-        "ai3@iq.io",
+        "c3@x.invalid",
         200,
         "0.9s",
         "3.2k 610",
@@ -60,7 +60,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q5K",
         "claude-opus-5-5",
-        "zhuge@2lab.ai",
+        "a@example.org",
         429,
         "0.2s",
         "18.1k —",
@@ -68,7 +68,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q61",
         "claude-opus-5-5",
-        "simayi@2lab.ai",
+        "ab@example.org",
         200,
         "2.4s",
         "18.1k 3.9k",
@@ -76,7 +76,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q6H",
         "claude-haiku-5",
-        "dev1@2lab.ai",
+        "d1@x.invalid",
         200,
         "0.4s",
         "1.1k 220",
@@ -84,7 +84,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q7C",
         "claude-sonnet-5",
-        "ai3@iq.io",
+        "c3@x.invalid",
         200,
         "1.1s",
         "6.8k 1.4k",
@@ -92,7 +92,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q7W",
         "claude-opus-5-5",
-        "simayi@2lab.ai",
+        "ab@example.org",
         529,
         "8.0s",
         "22.0k —",
@@ -100,7 +100,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q8B",
         "claude-opus-5-5",
-        "zhuge@2lab.ai",
+        "a@example.org",
         200,
         "3.1s",
         "22.0k 4.6k",
@@ -108,7 +108,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q8T",
         "claude-haiku-5",
-        "dev1@2lab.ai",
+        "d1@x.invalid",
         200,
         "0.3s",
         "840 95",
@@ -116,7 +116,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q9E",
         "claude-sonnet-5",
-        "ai2@iq.io",
+        "c2@x.invalid",
         401,
         "0.1s",
         "2.0k —",
@@ -124,7 +124,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8Q9X",
         "claude-sonnet-5",
-        "ai3@iq.io",
+        "c3@x.invalid",
         200,
         "1.6s",
         "9.9k 2.2k",
@@ -132,7 +132,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8QA4",
         "claude-opus-5-5",
-        "zhuge@2lab.ai",
+        "a@example.org",
         200,
         "2.0s",
         "14.7k 2.8k",
@@ -140,7 +140,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8QAQ",
         "claude-opus-5-5",
-        "simayi@2lab.ai",
+        "ab@example.org",
         200,
         "4.2s",
         "31.5k 6.0k",
@@ -148,7 +148,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8QB2",
         "claude-haiku-5",
-        "dev1@2lab.ai",
+        "d1@x.invalid",
         200,
         "0.5s",
         "1.6k 310",
@@ -156,7 +156,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8QBM",
         "claude-sonnet-5",
-        "ai3@iq.io",
+        "c3@x.invalid",
         429,
         "0.2s",
         "7.3k —",
@@ -164,7 +164,7 @@ const LOG: [(&str, &str, &str, u16, &str, &str); 16] = [
     (
         "req_01JD8QC0",
         "claude-opus-5-5",
-        "zhuge@2lab.ai",
+        "a@example.org",
         200,
         "1.4s",
         "8.8k 1.9k",

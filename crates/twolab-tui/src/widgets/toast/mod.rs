@@ -23,7 +23,7 @@
 //! title (`✗ usage refresh: 3 of 5 failed`), then a body of one line per fact,
 //! cut with `…` and ending in `+N more` when lines are dropped. On a narrow
 //! area, or one too short for a card, the same toast is a one-row banner
-//! (`✗ refresh failed · ai15: 401 +2 more`). [`ToastStack`] draws several at
+//! (`✗ refresh failed · demo-015: 401 +2 more`). [`ToastStack`] draws several at
 //! one anchor, each past the one before, and says on the last card how many
 //! did not fit and how many the queue dropped. [`ToastQueue`] decides which
 //! toasts are up: first in, first out, a few at a time, each for its own time
@@ -1223,9 +1223,9 @@ mod tests {
 
     fn refresh_failed() -> Toast {
         Toast::fail("usage refresh: 3 of 5 failed").lines([
-            "ai15@acme-quota.test  401 token expired",
-            "ai7@acme-quota.test   timeout after 10s",
-            "codex:ops@acme.example  connection refused",
+            "demo-015@example.org  401 token expired",
+            "demo-23@example.org   timeout after 10s",
+            "codex:demo@example.org  connection refused",
         ])
     }
 
@@ -1325,10 +1325,10 @@ mod tests {
             "{lines:?}"
         );
         assert!(
-            lines[2].contains("│   ai15@acme-quota.test  401 token expired"),
+            lines[2].contains("│   demo-015@example.org  401 token expired"),
             "{lines:?}"
         );
-        assert!(lines[4].contains("codex:ops@acme.example  connection refused"));
+        assert!(lines[4].contains("codex:demo@example.org  connection refused"));
         assert!(lines[5].contains("└───"), "{lines:?}");
         // Right-anchored: the border ends in the last column.
         assert!(lines[0].ends_with('┐'), "{lines:?}");
@@ -1371,7 +1371,7 @@ mod tests {
     #[test]
     fn long_bodies_say_how_many_lines_are_dropped() {
         let t = Toast::fail("refresh: 6 of 29 failed")
-            .lines((1..=6).map(|i| format!("ai{i}@iq.io  401")))
+            .lines((1..=6).map(|i| format!("user-{i:04}  401")))
             .theme(Theme::ansi());
         let mut buf = Buffer::empty(Rect::new(0, 0, 70, 12));
         let area = buf.area;
@@ -1379,14 +1379,14 @@ mod tests {
         let lines = snapshot::lines(&buf);
         // Four body rows: three lines and `+3 more`.
         assert_eq!(r.height, 2 + 1 + 4);
-        assert!(lines[4].contains("ai3@iq.io"), "{lines:?}");
+        assert!(lines[4].contains("user-0003"), "{lines:?}");
         assert!(lines[5].contains("+3 more"), "{lines:?}");
         // A short area keeps fewer lines and counts the rest.
         let mut buf = Buffer::empty(Rect::new(0, 0, 70, 5));
         let area = buf.area;
         t.render_at(area, Anchor::TopLeft, 0, &mut buf);
         let lines = snapshot::lines(&buf);
-        assert!(lines[2].contains("ai1@iq.io"), "{lines:?}");
+        assert!(lines[2].contains("user-0001"), "{lines:?}");
         assert!(lines[3].contains("+5 more"), "{lines:?}");
         // Three rows: the title row says it.
         let mut buf = Buffer::empty(Rect::new(0, 0, 70, 3));
@@ -1400,7 +1400,7 @@ mod tests {
         // The banner says it too.
         let line = t.banner_line(60);
         let s: String = line.spans.iter().map(|s| s.content.as_ref()).collect();
-        assert_eq!(s, " ✗ refresh: 6 of 29 failed · ai1@iq.io  401 +5 more");
+        assert_eq!(s, " ✗ refresh: 6 of 29 failed · user-0001  401 +5 more");
         let narrow: String = t
             .banner_line(40)
             .spans

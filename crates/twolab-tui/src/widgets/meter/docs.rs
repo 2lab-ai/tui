@@ -38,7 +38,7 @@ type Row = (&'static str, Option<f64>, u64, Option<f64>, u64, bool);
 
 const ACCOUNTS: [Row; 6] = [
     (
-        "ai3@iq.io",
+        "c3@x.invalid",
         Some(0.42),
         hms(2, 13, 5),
         Some(0.61),
@@ -46,7 +46,7 @@ const ACCOUNTS: [Row; 6] = [
         false,
     ),
     (
-        "zhuge@2lab.ai",
+        "a@example.org",
         Some(0.08),
         hms(4, 51, 12),
         Some(0.33),
@@ -54,7 +54,7 @@ const ACCOUNTS: [Row; 6] = [
         false,
     ),
     (
-        "simayi@2lab.ai",
+        "ab@example.org",
         Some(0.77),
         hms(0, 38, 12),
         Some(0.71),
@@ -62,15 +62,15 @@ const ACCOUNTS: [Row; 6] = [
         false,
     ),
     (
-        "dev1@2lab.ai",
+        "d1@x.invalid",
         Some(0.97),
         hms(0, 12, 40),
         Some(0.92),
         hms(22, 13, 0),
         true,
     ),
-    ("ai2@iq.io", None, 0, Some(0.18), hms(146, 30, 0), false),
-    ("lusu@2lab.ai", Some(0.55), hms(1, 2, 3), None, 0, false),
+    ("c2@x.invalid", None, 0, Some(0.18), hms(146, 30, 0), false),
+    ("d2@x.invalid", Some(0.55), hms(1, 2, 3), None, 0, false),
 ];
 
 #[derive(Default)]

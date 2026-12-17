@@ -61,8 +61,8 @@ fn sections(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
     };
     let lines = vec![
         heading("accounts").line(area.width),
-        row("zhuge@2lab.ai", "42%", "18%", Level::Ok),
-        row("simayi@2lab.ai", "87%", "61%", Level::Warn),
+        row("a@example.org", "42%", "18%", Level::Ok),
+        row("ab@example.org", "87%", "61%", Level::Warn),
         heading("models").line(area.width),
         Line::from(vec![
             Span::styled(
@@ -123,7 +123,7 @@ fn ascii(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
             .ambiguous_wide(wide)
             .line(area.width),
         Line::from(vec![
-            Span::styled("  zhuge@2lab.ai     ", t.text()),
+            Span::styled("  a@example.org     ", t.text()),
             Span::styled("5h 42%", t.secondary()),
         ]),
         Rule::new()

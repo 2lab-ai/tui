@@ -57,7 +57,7 @@ fn summary(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
     let t = &cx.theme;
     let lines = [
         "Preparing bootstrap diagnostics for crates/twolab-tui (14 files, 3 warnings)",
-        "Summarising the 5h window: ai3@iq.io at 82%, zhuge@2lab.ai at 41%",
+        "Summarising the 5h window: c3@x.invalid at 82%, a@example.org at 41%",
         "변경 사항 요약: 위젯 네 개와 색상 모듈, 셀 단위로 흐릅니다",
     ];
     for (i, s) in lines.iter().enumerate() {

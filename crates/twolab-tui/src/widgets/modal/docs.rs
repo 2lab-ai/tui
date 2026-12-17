@@ -13,7 +13,7 @@ use crate::widgets::key_hints::{KeyHint, KeyHints};
 const USAGE: &str = r#"use twolab_tui::key_hints::{KeyHint, KeyHints};
 use twolab_tui::modal::{Button, Modal, ModalOutcome, ModalState, PopupSize, Tone};
 
-let modal = Modal::new("Delete account ai3@iq.io?")
+let modal = Modal::new("Delete account c3@x.invalid?")
     .text("Its API key and 30 days of usage history are removed.")
     .actions([
         Button::new("cancel").key("n"),
@@ -39,13 +39,13 @@ let notes = Modal::new("v0.9.5")
     .size(PopupSize::Cells(80), PopupSize::Percent(80));"#;
 
 const ACCOUNTS: [(&str, &str, Status, &str, &str); 7] = [
-    ("zhuge@2lab.ai", "active", Status::Running, "41%", "Max 20x"),
-    ("ai3@iq.io", "ready", Status::Done, "63%", "Max 5x"),
-    ("simayi@2lab.ai", "ready", Status::Done, "12%", "Max 20x"),
-    ("dev1@2lab.ai", "cooldown", Status::Waiting, "88%", "Pro"),
-    ("ai2@iq.io", "7d spent", Status::Failed, "99%", "Max 5x"),
-    ("luxun@2lab.ai", "ready", Status::Done, "27%", "Max 20x"),
-    ("zhaoyun@2lab.ai", "ready", Status::Done, "54%", "Max 5x"),
+    ("a@example.org", "active", Status::Running, "41%", "Max 20x"),
+    ("c3@x.invalid", "ready", Status::Done, "63%", "Max 5x"),
+    ("ab@example.org", "ready", Status::Done, "12%", "Max 20x"),
+    ("d1@x.invalid", "cooldown", Status::Waiting, "88%", "Pro"),
+    ("c2@x.invalid", "7d spent", Status::Failed, "99%", "Max 5x"),
+    ("b@example.org", "ready", Status::Done, "27%", "Max 20x"),
+    ("ops@example.org", "ready", Status::Done, "54%", "Max 5x"),
 ];
 
 fn put(buf: &mut Buffer, x: u16, y: u16, line: Line<'static>, w: u16) {
@@ -256,7 +256,7 @@ struct ConfirmDemo {
 
 impl ConfirmDemo {
     fn modal(t: Theme) -> Modal<'static> {
-        Modal::new("Delete account ai3@iq.io?")
+        Modal::new("Delete account c3@x.invalid?")
             .body([
                 "Its API key and 30 days of usage history are removed from this machine.",
                 "",
@@ -314,12 +314,12 @@ impl Demo for ConfirmDemo {
             ModalOutcome::Focused(_) | ModalOutcome::Scrolled => true,
             ModalOutcome::Pressed(1) => {
                 self.open = false;
-                self.said = Some("deleted ai3@iq.io (a demo: nothing was removed)");
+                self.said = Some("deleted c3@x.invalid (a demo: nothing was removed)");
                 true
             }
             ModalOutcome::Pressed(_) | ModalOutcome::Closed => {
                 self.open = false;
-                self.said = Some("kept ai3@iq.io");
+                self.said = Some("kept c3@x.invalid");
                 true
             }
             ModalOutcome::Ignored | ModalOutcome::Outside => false,
@@ -342,7 +342,7 @@ fn notice_demo(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
         .body(vec![
             Line::from(vec![
                 Span::styled("sk-ant-api03-…4f2a", t.accent()),
-                Span::styled(" for ai3@iq.io", t.text()),
+                Span::styled(" for c3@x.invalid", t.text()),
             ]),
             Line::styled(
                 "It stays there until you copy something else.",

@@ -199,7 +199,7 @@ export function catalogPages(
     return `<div class="crumb"><a href="${at('components')}" data-link>${esc(c.group)}</a> / ${esc(c.name)}</div>
   <h1>${esc(c.name)}</h1>
   <p class="lede">${esc(c.summary)}</p>
-  <div class="chips"><span class="chip"><code>${esc(c.type)}</code></span><span class="chip">ratatui 0.30</span><span class="chip">16 · true colour · no colour</span>
+  <div class="chips"><span class="chip"><code>${esc(c.type).replaceAll('::', '::<wbr>')}</code></span><span class="chip">ratatui 0.30</span><span class="chip">16 · true colour · no colour</span>
     <a class="chip link" href="${esc(c.source.url)}" target="_blank" rel="noopener">${how} ${esc(PROJECT[c.source.project] ?? c.source.project)} · ${esc(c.source.license)} ↗</a></div>
   <section class="preview" aria-label="Live preview">
     <div class="pv-bar">

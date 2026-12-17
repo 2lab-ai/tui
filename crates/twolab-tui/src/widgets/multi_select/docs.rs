@@ -11,8 +11,8 @@ use crate::theme::Status;
 const USAGE: &str = r#"use twolab_tui::multi_select::{MultiItem, MultiSelect, Outcome};
 
 let mut picker = MultiSelect::new(vec![
-    MultiItem::new("zhuge", "zhuge@2lab.ai").description("Max 20x, 5h 42%").checked(true),
-    MultiItem::new("ai3", "ai3@iq.io").description("Pro, 5h 88%"),
+    MultiItem::new("sample-a", "a@example.org").description("Max 20x, 5h 42%").checked(true),
+    MultiItem::new("sample-c3", "c3@x.invalid").description("Pro, 5h 88%"),
 ])
 .title("Accounts in rotation")
 .require_selection()
@@ -77,18 +77,19 @@ impl Demo for PickDemo {
 
 fn accounts() -> Box<dyn Demo> {
     let items = vec![
-        MultiItem::new("zhuge", "zhuge@2lab.ai")
+        MultiItem::new("sample-a", "a@example.org")
             .description("Max 20x, 5h 42%, 7d 18%")
             .checked(true),
-        MultiItem::new("simayi", "simayi@2lab.ai")
+        MultiItem::new("sample-ab", "ab@example.org")
             .description("Max 5x, 5h 7%, 7d 31%")
             .checked(true),
-        MultiItem::new("ai3", "ai3@iq.io").description("Pro, 5h 88%, 7d 64%"),
-        MultiItem::new("dev1", "dev1@2lab.ai").description("Pro, cooling down, resets in 1h 12m"),
-        MultiItem::new("ai2", "ai2@iq.io")
+        MultiItem::new("sample-c3", "c3@x.invalid").description("Pro, 5h 88%, 7d 64%"),
+        MultiItem::new("sample-d1", "d1@x.invalid")
+            .description("Pro, cooling down, resets in 1h 12m"),
+        MultiItem::new("sample-c2", "c2@x.invalid")
             .description("Max 5x, 7d 96%, resets Monday 09:00")
             .checked(true),
-        MultiItem::new("ops", "ops@2lab.ai (API key)")
+        MultiItem::new("sample-key", "k@x.invalid (API key)")
             .description("pay as you go, $41.20 this month")
             .pinned(),
     ];

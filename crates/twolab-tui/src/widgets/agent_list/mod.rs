@@ -1054,7 +1054,7 @@ mod tests {
     fn hidden_rows_are_counted_and_the_focus_is_followed() {
         let items: Vec<AgentItem> = (0..29)
             .map(|i| {
-                AgentItem::new(AgentState::Idle, format!("ai{i}@iq.io"))
+                AgentItem::new(AgentState::Idle, format!("user-{i:04}"))
                     .word("ok")
                     .line("claude · 62% left")
             })

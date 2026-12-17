@@ -109,7 +109,7 @@ const APP: [(&str, &str); 5] = [
 fn app_tabs(active: usize, theme: Theme) -> Tabs<'static> {
     Tabs::new(APP.map(|(l, k)| Tab::new(l).key(k)))
         .active(active)
-        .tail([Span::styled(" ai3@iq.io ", theme.dim())])
+        .tail([Span::styled(" c3@x.invalid ", theme.dim())])
         .theme(theme)
 }
 

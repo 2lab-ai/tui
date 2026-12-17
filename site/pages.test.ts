@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { Catalog } from './term';
+import { Catalog, frameText } from './term';
 
 // CI builds before running Vitest. Exercise the actual published files with scripts disabled.
 const dist = resolve(__dirname, '../site-dist/tui');
@@ -67,6 +67,39 @@ describe.skipIf(!existsSync(resolve(dist, 'index.html')))('static catalog', () =
     expect(titles.size).toBe(paths.length);
     expect(descriptions.size).toBe(paths.length);
     expect(existsSync(resolve(dist, 'catalog.png'))).toBe(true);
+  });
+
+  // Avoid echoing addresses in failures. The audit includes truncated IDs without a domain suffix.
+  function checkAccounts(text: string, route: string) {
+    const identifiers = text.replaceAll(/actions\/checkout@v\d+/g, '').matchAll(/[\w.+-]+@([\w.-]+)/g);
+    for (const [, domain] of identifiers) {
+      const reserved = /^(?:example\.(?:com|org|net)|[\w.-]+\.invalid)$/i.test(domain.replace(/\.$/, ''));
+      expect(reserved, `non-example address in ${route}`).toBe(true);
+    }
+  }
+
+  it('only publishes reserved addresses in HTML and the captured audit', () => {
+    for (const path of paths) checkAccounts(page(path).querySelector('main')!.textContent!, path);
+  });
+
+  it('only uses reserved addresses in the live widget examples', async () => {
+    const catalog = await Catalog.load(readFileSync(resolve(__dirname, 'catalog.wasm')));
+    const data = catalog.json<{ components: { slug: string; demos: { id: string; rows: number }[] }[] }>();
+    for (const widget of data.components) {
+      for (const demo of widget.demos) {
+        const path = `${widget.slug}/${demo.id}`;
+        const handle = catalog.open(path);
+        const frame = catalog.render(handle, 160, demo.rows, 0, 0, true)!;
+        catalog.close(handle);
+        checkAccounts(frameText(frame), path);
+      }
+    }
+  });
+
+  it('lets long Rust type names wrap at module boundaries without changing the copied text', () => {
+    const type = page('components/completion-menu').querySelector('.chip code')!;
+    expect(type.textContent).toBe('twolab_tui::completion_menu::CompletionMenu');
+    expect(type.querySelectorAll('wbr')).toHaveLength(2);
   });
 
   it('makes the research contents links resolve to headings', () => {

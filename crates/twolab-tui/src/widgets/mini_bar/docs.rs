@@ -61,14 +61,14 @@ fn models(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
 fn heat(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
     let t = &cx.theme;
     let cells: [(&str, &str, &str, u64); 8] = [
-        ("claude", "opus-4-8[1m]", "ai3@iq.io", 1_212_400),
-        ("claude", "opus-4-8[1m]", "zhuge@2lab.ai", 944_120),
-        ("codex", "gpt-5.6-sol", "dev1@2lab.ai", 611_090),
-        ("claude", "fable-5", "simayi@2lab.ai", 402_300),
-        ("codex", "gpt-5.6-sol", "ai2@iq.io", 88_700),
-        ("grok", "grok-5", "lusu@2lab.ai", 30_100),
-        ("claude", "sonnet-4-6", "ai3@iq.io", 12_800),
-        ("codex", "gpt-5.5", "zhuge@2lab.ai", 4_020),
+        ("claude", "opus-4-8[1m]", "c3@x.invalid", 1_212_400),
+        ("claude", "opus-4-8[1m]", "a@example.org", 944_120),
+        ("codex", "gpt-5.6-sol", "d1@x.invalid", 611_090),
+        ("claude", "fable-5", "ab@example.org", 402_300),
+        ("codex", "gpt-5.6-sol", "c2@x.invalid", 88_700),
+        ("grok", "grok-5", "d2@x.invalid", 30_100),
+        ("claude", "sonnet-4-6", "c3@x.invalid", 12_800),
+        ("codex", "gpt-5.5", "a@example.org", 4_020),
     ];
     let shown = 5;
     let max = cells[0].3 as f64;

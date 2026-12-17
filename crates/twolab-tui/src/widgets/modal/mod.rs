@@ -30,7 +30,7 @@
 //!
 //! ```text
 //! ┌─ danger ─────────────────────────────────┐
-//! │ Delete account ai3@iq.io?                │
+//! │ Delete account user-0003?                │
 //! │                                          │
 //! │ Its API key and 30 days of usage are     │
 //! │ removed. Requests fail over to the next  │
@@ -1359,7 +1359,7 @@ mod tests {
     }
 
     fn confirm(theme: Theme) -> Modal<'static> {
-        Modal::new("Delete account ai3@iq.io?")
+        Modal::new("Delete account user-0003?")
             .text("Its API key and 30 days of usage are removed.")
             .actions([
                 Button::new("cancel").key("n"),
@@ -1556,7 +1556,7 @@ mod tests {
     #[test]
     fn rows_give_way_in_order_and_keep_title_and_buttons() {
         let m = confirm(Theme::ansi())
-            .subtitle("ai3@iq.io · Max plan")
+            .subtitle("user-0003 · Max plan")
             .footer(KeyHints::new([KeyHint::new("esc", "cancel")]));
         // Border + 3 inner rows: title, buttons, one body row; the
         // subtitle, footer and gaps gave way.

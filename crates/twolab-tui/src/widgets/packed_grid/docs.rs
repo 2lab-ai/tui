@@ -120,15 +120,15 @@ fn narrow(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
 
 /// (group, #, account, 7d reset, in flight)
 const SPENT: [(&str, u32, &str, &str, u32); 9] = [
-    ("CLAUDE", 2, "ai3@iq.io", "2d 4h", 0),
-    ("CLAUDE", 3, "ai2@iq.io", "5h 12m", 1),
-    ("CLAUDE", 5, "dev1@2lab.ai", "6d 1h", 0),
-    ("CODEX", 7, "dev2@2lab.ai", "41m", 0),
-    ("CLAUDE", 8, "zhuge@2lab.ai", "3d 20h", 2),
-    ("CODEX", 11, "simayi@2lab.ai", "1d 9h", 0),
-    ("GROK", 12, "guanyu@2lab.ai", "4d", 0),
-    ("CLAUDE", 14, "ops@iq.io", "17h 3m", 0),
-    ("CODEX", 16, "ai7@iq.io", "6d 23h", 0),
+    ("CLAUDE", 2, "c3@x.invalid", "2d 4h", 0),
+    ("CLAUDE", 3, "c2@x.invalid", "5h 12m", 1),
+    ("CLAUDE", 5, "d1@x.invalid", "6d 1h", 0),
+    ("CODEX", 7, "d3@x.invalid", "41m", 0),
+    ("CLAUDE", 8, "a@example.org", "3d 20h", 2),
+    ("CODEX", 11, "ab@example.org", "1d 9h", 0),
+    ("GROK", 12, "cd@example.org", "4d", 0),
+    ("CLAUDE", 14, "c4@x.invalid", "17h 3m", 0),
+    ("CODEX", 16, "c5@x.invalid", "6d 23h", 0),
 ];
 
 /// The 7d-spent accounts folded off the table, a cursor on one: ←/→ move
