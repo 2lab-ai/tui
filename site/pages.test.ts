@@ -52,6 +52,7 @@ describe.skipIf(!existsSync(resolve(dist, 'index.html')))('static catalog', () =
       const description = content('meta[name=description]');
       expect(doc.querySelectorAll('main h1'), url).toHaveLength(1);
       expect(doc.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(url);
+      expect(doc.querySelector(`a[data-link][href="${new URL(url).pathname}"]`), url).not.toBeNull();
       expect(content('meta[property="og:url"]')).toBe(url);
       expect(content('meta[property="og:title"]')).toBe(doc.title);
       expect(content('meta[property="og:description"]')).toBe(description);

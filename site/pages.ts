@@ -77,6 +77,7 @@ interface View {
 
 interface Page {
   url: string;
+  title: string;
   head: string;
   body: () => string;
   comp?: CompDoc;
@@ -390,7 +391,7 @@ export function catalogPages(
     <meta data-page name="twitter:description" content="${esc(description)}" />
     <meta data-page name="twitter:image" content="${origin}/catalog.png" />
     <script data-page type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
-    pages.set(path, { url, head, body: () => shell(path, render()), comp });
+    pages.set(path, { url, title, head, body: () => shell(path, render()), comp });
   };
 
   add(

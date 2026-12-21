@@ -3,6 +3,7 @@ import llmuxAudit from '../docs/research/llmux-audit.md?raw';
 import research from '../docs/research.md?raw';
 import notice from '../NOTICE?raw';
 import wasmUrl from './catalog.wasm?url';
+import { trackPublicPage } from './ga4';
 import { type CatalogDoc, type CompDoc, catalogPages, type DemoDoc } from './pages';
 import { Catalog, DARK, type Frame, LIGHT, paint, type TermPalette, type ThemeCode } from './term';
 import './style.css';
@@ -203,7 +204,10 @@ function fitThumb(box: HTMLElement, pre: HTMLElement): void {
 }
 
 function route(): void {
-  if (!pages) return;
+  if (!pages) {
+    trackPublicPage(entryPage);
+    return;
+  }
   drop();
   const path = sitePath(location.pathname);
   const page = pages.get(path);
@@ -215,6 +219,7 @@ function route(): void {
       '<title data-page>Page not found — twolab-tui</title><meta data-page name="robots" content="noindex">',
   );
   app.innerHTML = page?.body() ?? `<main><h1>Page not found</h1><a href="${BASE}">Browse the catalog</a></main>`;
+  trackPublicPage(page);
   document.body.classList.remove('nav-open');
   if (current) mountStage();
   else mountThumbs();
@@ -390,7 +395,19 @@ document.addEventListener('mousedown', (e) => {
   }
 });
 
+// The static page is usable before the optional WebAssembly demos load.
+const entryUrl = document.head.querySelector<HTMLLinkElement>('link[data-page][rel=canonical]')?.href;
+const entryTitle = document.head.querySelector<HTMLMetaElement>('meta[data-page][property="og:title"]')?.content;
+// Every published route is in the generated navigation. A stray canonical alone cannot register a route.
+const listed = Array.from(app.querySelectorAll<HTMLAnchorElement>('a[data-link]')).some(
+  (link) => link.href === entryUrl,
+);
+const entryPage = listed && entryUrl && entryTitle ? { url: entryUrl, title: entryTitle } : undefined;
+trackPublicPage(entryPage);
 window.addEventListener('popstate', route);
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) trackPublicPage(pages ? pages.get(sitePath(location.pathname)) : entryPage);
+});
 
 async function start(): Promise<void> {
   cat = await Catalog.load(fetch(wasmUrl));
