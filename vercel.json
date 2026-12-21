@@ -6,11 +6,13 @@
     { "source": "/", "destination": "https://www.2lab.ai/tui", "permanent": true },
     { "source": "/((?!tui$|tui/).*)", "destination": "https://www.2lab.ai/tui/$1", "permanent": true }
   ],
-  "rewrites": [
-    { "source": "/tui", "destination": "/tui/index.html" },
-    { "source": "/tui/(.*)", "destination": "/tui/index.html" }
-  ],
+  "cleanUrls": true,
+  "trailingSlash": false,
   "headers": [
+    {
+      "source": "/tui/:path*",
+      "headers": [{ "key": "Referrer-Policy", "value": "strict-origin" }]
+    },
     {
       "source": "/tui/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]

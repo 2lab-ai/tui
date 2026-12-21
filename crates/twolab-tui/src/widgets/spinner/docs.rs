@@ -64,20 +64,25 @@ fn in_rows(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
     let lines = vec![
         Line::from(Span::styled(" account          status", t.dim())),
         row(
-            "ai3@iq.io",
+            "c3@x.invalid",
             SpinnerKind::Braille,
             Status::Running,
             "2 in flight",
         ),
-        row("zhuge@2lab.ai", SpinnerKind::Pulse, Status::Done, "current"),
-        row("simayi@2lab.ai", SpinnerKind::Drift, Status::Done, "ready"),
+        row("a@example.org", SpinnerKind::Pulse, Status::Done, "current"),
+        row("ab@example.org", SpinnerKind::Drift, Status::Done, "ready"),
         row(
-            "dev1@2lab.ai",
+            "d1@x.invalid",
             SpinnerKind::Clock,
             Status::Waiting,
             "resets in 1h 12m",
         ),
-        row("ai2@iq.io", SpinnerKind::Breathe, Status::Failed, "7d 96%"),
+        row(
+            "c2@x.invalid",
+            SpinnerKind::Breathe,
+            Status::Failed,
+            "7d 96%",
+        ),
     ];
     Paragraph::new(lines).render(area, buf);
 }

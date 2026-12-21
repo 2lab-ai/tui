@@ -42,12 +42,12 @@ fn backdrop(area: Rect, buf: &mut Buffer, t: &Theme) {
         " llmux 0.2.26 · 29 accounts · 3 in flight · ↻ 2m",
         "",
         "   group   #  account                 status    7d left   reset",
-        "   claude  1  ai1@acme-quota.test     ok          62%     3d 4h",
-        "   claude  2  ai2@acme-quota.test     cooling      0%     1h 12m",
-        "   claude  3  ai3@acme-quota.test     ok          88%     5d 1h",
-        "   codex   4  codex:ops@acme.example  ok          41%     2d 9h",
-        "   codex   5  codex:ai5@iq.io         error        —      —",
-        "   grok    6  grok:ai6@iq.io          ok          97%     6d 2h",
+        "   claude  1  demo-01@example.org     ok          62%     3d 4h",
+        "   claude  2  demo-02@example.org     cooling      0%     1h 12m",
+        "   claude  3  demo-03@example.org     ok          88%     5d 1h",
+        "   codex   4  codex:demo@example.org  ok          41%     2d 9h",
+        "   codex   5  codex:user-0020         error        —      —",
+        "   grok    6  grok:user-0021          ok          97%     6d 2h",
         "",
         "   model                    req      tok       $",
         "   claude-opus-5-5          698.3k   243.6G    $112.3k",
@@ -75,11 +75,11 @@ fn backdrop(area: Rect, buf: &mut Buffer, t: &Theme) {
 
 fn failures() -> [&'static str; 5] {
     [
-        "ai15@acme-quota.test     401 token expired",
-        "ai7@acme-quota.test      timeout after 10s",
-        "codex:ops@acme.example   connection refused",
-        "grok:ai6@iq.io           429 rate limited",
-        "ai9@acme-quota.test      500 upstream error",
+        "demo-015@example.org     401 token expired",
+        "demo-23@example.org      timeout after 10s",
+        "codex:demo@example.org   connection refused",
+        "grok:user-0021           429 rate limited",
+        "demo-24@example.org      500 upstream error",
     ]
 }
 
@@ -88,7 +88,7 @@ fn stack(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
     backdrop(area, buf, &t);
     let toasts = [
         Toast::attention("claude needs attention").body("repo tui · tab 2 · pane 1"),
-        Toast::ok("copied to clipboard").body("ai15@acme-quota.test"),
+        Toast::ok("copied to clipboard").body("demo-015@example.org"),
         Toast::fail("usage refresh: 5 of 29 failed").lines(failures()),
     ];
     ToastStack::new(&toasts)
@@ -114,7 +114,7 @@ fn script() -> Vec<(Duration, Toast)> {
         ),
         (
             ms(2_000),
-            Toast::ok("copied ai15@acme-quota.test").ttl(ms(3_000)),
+            Toast::ok("copied demo-015@example.org").ttl(ms(3_000)),
         ),
         (
             ms(2_400),

@@ -98,7 +98,7 @@ fn account_card(t: Theme) -> RenderableItem<'static> {
         .gap(2)
         .child(
             Width::Flex(1),
-            Line::styled("zhuge@2lab.ai", t.text().add_modifier(Modifier::BOLD)),
+            Line::styled("a@example.org", t.text().add_modifier(Modifier::BOLD)),
         )
         .child(
             Width::Cells(7),
@@ -199,7 +199,7 @@ fn flex(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
     let title = Line::from(vec![
         Span::styled("POST /v1/messages", t.text().add_modifier(Modifier::BOLD)),
         Span::styled("  200", t.status(crate::theme::Status::Done)),
-        Span::styled("  6.4 s  ai3@iq.io", t.secondary()),
+        Span::styled("  6.4 s  c3@x.invalid", t.secondary()),
     ]);
     FlexRenderable::new()
         .child(0, title)
@@ -222,11 +222,11 @@ fn flex(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
 }
 
 const ACCOUNTS: [(&str, &str); 5] = [
-    ("zhuge@2lab.ai", "42%"),
-    ("simayi@2lab.ai", "7%"),
-    ("ai3@iq.io", "88%"),
-    ("dev1@2lab.ai", "100%"),
-    ("ai2@iq.io", "96%"),
+    ("a@example.org", "42%"),
+    ("ab@example.org", "7%"),
+    ("c3@x.invalid", "88%"),
+    ("d1@x.invalid", "100%"),
+    ("c2@x.invalid", "96%"),
 ];
 
 fn row(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
@@ -388,7 +388,7 @@ mod tests {
         let text = snapshot::text(&buf);
         assert!(text.contains("more rows"), "{text}");
         assert!(text.contains("enter switch"), "{text}");
-        assert!(text.contains("zhuge@2lab.ai"), "{text}");
+        assert!(text.contains("a@example.org"), "{text}");
     }
 
     #[test]

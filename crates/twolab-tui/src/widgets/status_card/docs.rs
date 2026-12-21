@@ -8,7 +8,7 @@ use crate::catalog::{ComponentDoc, DemoCx, DemoDoc, FnDemo, Group, PropDoc, Sour
 const USAGE: &str = r#"use twolab_tui::status_card::{Limit, StatusCard};
 
 let card = StatusCard::new()
-    .field("Account", "ai3@iq.io")
+    .field("Account", "c3@x.invalid")
     .field("Plan", "Max 20x")
     .gap()
     .limit("5h limit", Limit::used(45.0).resets("09:25"))
@@ -19,7 +19,7 @@ frame.render_widget(&card, area);"#;
 /// An llmux account in its detail pane.
 fn account_card() -> StatusCard<'static> {
     StatusCard::new()
-        .field("Account", "ai3@iq.io")
+        .field("Account", "c3@x.invalid")
         .field("Plan", "Max 20x")
         .field("Model", "opus-4.5 (thinking high)")
         .field("Session", "2 in flight, last request 4s ago")
@@ -35,7 +35,7 @@ fn account(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
 
 fn unknown(area: Rect, buf: &mut Buffer, cx: &DemoCx) {
     StatusCard::new()
-        .field("Account", "dev1@2lab.ai")
+        .field("Account", "d1@x.invalid")
         .unknown("Plan")
         .field("Model", "opus-4.5")
         .gap()

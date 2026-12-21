@@ -465,11 +465,11 @@ mod tests {
 
     fn accounts() -> Vec<Vec<Field<'static>>> {
         vec![
-            account(1, "ai3@iq.io", "2d 4h", "100%"),
-            account(2, "zhuge@2lab.ai", "5h 12m", "99%"),
-            account(3, "dev1@2lab.ai", "6d 1h", "100%"),
-            account(10, "ai2@iq.io", "41m", "99%"),
-            account(11, "simayi@2lab.ai", "3d", "100%"),
+            account(1, "user-0003", "2d 4h", "100%"),
+            account(2, "a@example.org", "5h 12m", "99%"),
+            account(3, "d1@x.invalid", "6d 1h", "100%"),
+            account(10, "user-0002", "41m", "99%"),
+            account(11, "ab@example.org", "3d", "100%"),
         ]
     }
 
@@ -491,9 +491,9 @@ mod tests {
             snapshot::lines(&buf),
             [
                 " # account        7d reset   7d    # account       7d reset  7d",
-                " 1 ai3@iq.io      2d 4h    100%    2 zhuge@2lab.ai 5h 12m   99%",
-                " 3 dev1@2lab.ai   6d 1h    100%   10 ai2@iq.io     41m      99%",
-                "11 simayi@2lab.ai 3d       100%",
+                " 1 user-0003      2d 4h    100%    2 a@example.org 5h 12m   99%",
+                " 3 d1@x.invalid   6d 1h    100%   10 user-0002     41m      99%",
+                "11 ab@example.org 3d       100%",
                 "",
             ]
         );
@@ -501,7 +501,7 @@ mod tests {
         assert_eq!(layout.hidden, 0);
         assert_eq!(grid.height(80), 4);
         // Each entry column is as wide as its own widest entry (column 1
-        // has no `simayi@2lab.ai`); one rect per entry, as wide as that.
+        // has no `ab@example.org`); one rect per entry, as wide as that.
         let rects: Vec<(usize, u16, u16, u16)> = layout
             .hits
             .iter()
@@ -541,7 +541,7 @@ mod tests {
     #[test]
     fn wide_names_are_measured_in_cells() {
         let mut e = accounts();
-        e[1][1] = Field::new("계정관리자@2lab.ai");
+        e[1][1] = Field::new("테스트@example.org");
         let grid = PackedGrid::new(e).headers(["#", "account", "7d reset", "7d"]);
         let (buf, layout) = render(&grid, 80, 5);
         let rows = snapshot::lines(&buf);
@@ -550,8 +550,8 @@ mod tests {
         }
         // Column 1 widened by the 18-cell name; both entries still align.
         assert_eq!(layout.per_line, 2);
-        assert!(rows[1].contains("계정관리자@2lab.ai 5h 12m"), "{rows:?}");
-        assert!(rows[2].contains("ai2@iq.io          41m"), "{rows:?}");
+        assert!(rows[1].contains("테스트@example.org 5h 12m"), "{rows:?}");
+        assert!(rows[2].contains("user-0002          41m"), "{rows:?}");
     }
 
     #[test]

@@ -239,7 +239,7 @@ pub fn edge_scroll_rows(distance: u16) -> usize {
 }
 
 /// Graphemes a word is made of for a double-click: anything but spaces and
-/// brackets, quotes and separators, so `zhuge@2lab.ai` or `src/ui.rs:42`
+/// brackets, quotes and separators, so `a@example.org` or `src/ui.rs:42`
 /// select whole.
 fn is_word(g: &str) -> bool {
     !g.chars().any(|c| {
@@ -1608,13 +1608,13 @@ mod tests {
         let mut p = Pager::new(
             "t",
             vec![Line::from(
-                "dev1@2lab.ai failed (http://localhost:3456/llmux/refresh): refused",
+                "d1@x.invalid failed (http://localhost:3456/llmux/refresh): refused",
             )],
         )
         .hints(false);
         paint(&p, 80, 4);
         assert!(p.select_word(4, 1));
-        assert_eq!(p.selected_text().as_deref(), Some("dev1@2lab.ai"));
+        assert_eq!(p.selected_text().as_deref(), Some("d1@x.invalid"));
         assert_eq!(p.selection().map(|s| s.phase()), Some(SelectionPhase::Done));
         assert!(p.select_word(30, 1));
         assert_eq!(

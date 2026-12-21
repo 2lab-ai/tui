@@ -417,7 +417,7 @@ mod tests {
     fn card() -> StatusCard<'static> {
         StatusCard::new()
             .field("Model", "opus-4.5 (thinking high)")
-            .field("Account", "zhuge@2lab.ai (Max 20x)")
+            .field("Account", "a@example.org (Max 20x)")
             .gap()
             .limit("5h limit", Limit::left(55.0).resets("09:25"))
             .limit("Weekly limit", Limit::used(30.0).resets("09:55"))
@@ -451,7 +451,7 @@ mod tests {
         assert_eq!(
             snapshot::text(&buf),
             "  Model:         opus-4.5 (thinking high)
-  Account:       zhuge@2lab.ai (Max 20x)
+  Account:       a@example.org (Max 20x)
 
   5h limit:      [███████████░░░░░░░░░] 55% left (resets 09:25)
   Weekly limit:  [██████████████░░░░░░] 70% left (resets 09:55)"
@@ -478,7 +478,7 @@ mod tests {
             [
                 "  Model:         opus-4.5 (thinking",
                 "                 high)",
-                "  Account:       zhuge@2lab.ai (Max",
+                "  Account:       a@example.org (Max",
                 "                 20x)",
                 "",
                 "  5h limit:      55% left",

@@ -249,7 +249,7 @@ const TRANSCRIPT: [(Kind, &str); 62] = [
     (Kind::Blank, ""),
     (
         Kind::Out,
-        "18.2k tokens in, 3.4k out, 2 min 41 s, claude-opus-5-5 via zhuge@2lab.ai",
+        "18.2k tokens in, 3.4k out, 2 min 41 s, claude-opus-5-5 via a@example.org",
     ),
     (Kind::Blank, ""),
 ];
@@ -279,7 +279,7 @@ fn short_lines(t: &Theme) -> Vec<Line<'static>> {
         ("content-type", "application/json"),
         ("anthropic-version", "2023-06-01"),
         ("anthropic-beta", "fast-mode-2026-02-01"),
-        ("x-llmux-account", "zhuge@2lab.ai"),
+        ("x-llmux-account", "a@example.org"),
         ("x-llmux-request-id", "req_01JD8Q4M2X"),
     ]
     .into_iter()
@@ -319,9 +319,9 @@ const CODE: [&str; 27] = [
     "    #[test]",
     "    fn skips_cooling_down_and_full_accounts_in_rotation_order() {",
     "        let now = Instant::now();",
-    "        let accounts = [cooling(\"dev1@2lab.ai\", now + MINUTE * 72), full_week(\"ai2@iq.io\"), ok(\"zhuge@2lab.ai\")];",
+    "        let accounts = [cooling(\"d1@x.invalid\", now + MINUTE * 72), full_week(\"c2@x.invalid\"), ok(\"a@example.org\")];",
     "        let picked = pick_account(&accounts, now, &ModelId::from(\"claude-opus-5-5\")).map(|a| a.email.as_str());",
-    "        assert_eq!(picked, Some(\"zhuge@2lab.ai\"));",
+    "        assert_eq!(picked, Some(\"a@example.org\"));",
     "    }",
     "}",
 ];
@@ -345,13 +345,13 @@ fn code() -> Box<dyn Demo> {
 
 const REFRESH_LOG: [&str; 9] = [
     "refresh 5 accounts at 14:02:11",
-    "  zhuge@2lab.ai     ok      7d 41%",
-    "  ai3@iq.io         ok      7d 63%",
-    "  dev1@2lab.ai      failed  error sending request for url (http://localhost:3456/llmux/refresh): connection refused",
-    "  simayi@2lab.ai    ok      7d 12%",
-    "  ai2@iq.io         failed  401 Unauthorized: refresh token revoked; run `llmux login ai2@iq.io`",
+    "  a@example.org     ok      7d 41%",
+    "  c3@x.invalid      ok      7d 63%",
+    "  d1@x.invalid      failed  error sending request for url (http://localhost:3456/llmux/refresh): connection refused",
+    "  ab@example.org    ok      7d 12%",
+    "  c2@x.invalid      failed  401 Unauthorized: refresh token revoked; run `llmux login c2@x.invalid`",
     "",
-    "메모: 서울 리전 키는 주말에 교체 (담당 zhuge@2lab.ai)",
+    "메모: 서울 리전 키는 주말에 교체 (담당 a@example.org)",
     "4 of 5 accounts usable · next refresh 14:07:11",
 ];
 
@@ -474,7 +474,7 @@ impl Select {
 
 fn select() -> Box<dyn Demo> {
     let mut pager = Pager::new("llmux · refresh log", Vec::new()).hints(false);
-    // The dev1 error, picked before any key: rows 3–4 of the content.
+    // The failed account, picked before any key: rows 3–4 of the content.
     pager.set_selection(Some(Selection::range((3, 28), (4, 40))));
     Box::new(Select {
         pager,
